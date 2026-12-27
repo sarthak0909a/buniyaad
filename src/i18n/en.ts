@@ -48,6 +48,11 @@ export const en = {
     blueprintTitle: 'Sample Site Elevation — 1,200 sq. ft. G+1',
     blueprintStatus: 'On Schedule · Stage 3/5',
   },
+  manifesto: {
+    lead: 'We believe a home should show how it is built.',
+    rest: 'Clear BOQ quantities, honest material grades, and stage-wise site checks — raw engineering transparency without disguise.',
+    caption: 'Raw concrete, seasoned teak, and signed milestones.',
+  },
   services: {
     eyebrow: 'What we build',
     title: 'One accountable team from plot to keys',

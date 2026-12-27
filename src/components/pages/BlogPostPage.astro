@@ -117,14 +117,14 @@ const schemas = [
         ))}
       </div>
 
-      <div class="cta-band" style="margin-top:3rem;padding:1.75rem;">
-        <div>
-          <h3 style="color:#fff;font-size:1.3rem;margin-bottom:0.35rem;">{t.homeEstimatorBanner.title}</h3>
-          <p style="font-size:0.95rem;">{t.ctaBand.desc}</p>
+      <div class="cta-band" style="margin-top:3rem;padding:2.5rem 2rem;">
+        <h2>{t.homeEstimatorBanner.title}</h2>
+        <p style="font-size:0.95rem;">{t.ctaBand.desc}</p>
+        <div class="cta-band-row">
+          <a href={localizePath('/estimate', locale)} class="btn btn-light">
+            {t.homeEstimatorBanner.cta} →
+          </a>
         </div>
-        <a href={localizePath('/estimate', locale)} class="btn btn-primary" style="flex-shrink:0;">
-          {t.homeEstimatorBanner.cta} →
-        </a>
       </div>
     </div>
   </article>

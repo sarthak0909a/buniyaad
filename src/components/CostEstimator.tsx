@@ -134,7 +134,7 @@ export default function CostEstimator({ locale }: CostEstimatorProps) {
         <div className="field">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' }}>
             <label htmlFor="area-input">{t.estimator.areaLabel}</label>
-            <strong style={{ color: 'var(--accent)', fontVariantNumeric: 'tabular-nums' }}>
+            <strong style={{ color: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}>
               {formatNumberIN(areaPerFloor)} sq. ft.
             </strong>
           </div>
@@ -195,7 +195,7 @@ export default function CostEstimator({ locale }: CostEstimatorProps) {
                   onClick={() => setPackageTier(key)}
                 >
                   <span className="option-title">{t.estimator.packages[key].label}</span>
-                  <span className="option-sub" style={{ color: 'var(--accent)', fontWeight: 700 }}>
+                  <span className="option-sub" style={{ color: 'var(--blueprint)', fontWeight: 600 }}>
                     {t.estimator.packages[key].rate}
                   </span>
                   <span className="option-sub" style={{ marginTop: '0.2rem' }}>

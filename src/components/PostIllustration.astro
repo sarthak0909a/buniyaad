@@ -7,10 +7,10 @@ interface Props {
 const { theme, category } = Astro.props;
 
 const palette = {
-  terracotta: { bg: '#FAEAE4', stroke: '#B84422', accent: '#172026' },
-  blueprint: { bg: '#E6EFF3', stroke: '#204659', accent: '#B84422' },
-  sage: { bg: '#E4F3ED', stroke: '#1B654C', accent: '#204659' },
-  amber: { bg: '#FCF1DF', stroke: '#92540C', accent: '#172026' },
+  terracotta: { bg: '#F4F5F7', stroke: '#0F172A', accent: '#2563EB' },
+  blueprint: { bg: '#EFF4FB', stroke: '#1E3A5F', accent: '#2563EB' },
+  sage: { bg: '#F0F5F2', stroke: '#0F2E24', accent: '#067647' },
+  amber: { bg: '#F5F4F0', stroke: '#1C1917', accent: '#475467' },
 }[theme];
 ---
 
@@ -18,42 +18,42 @@ const palette = {
   <svg width="160" height="100" viewBox="0 0 160 100" fill="none" aria-hidden="true">
     {theme === 'terracotta' && (
       <>
-        <rect x="22" y="24" width="116" height="58" rx="6" stroke={palette.stroke} stroke-width="2.5" />
-        <line x1="22" y1="42" x2="138" y2="42" stroke={palette.stroke} stroke-width="2" />
-        <rect x="34" y="54" width="30" height="16" rx="2" fill={palette.stroke} fill-opacity="0.2" />
-        <rect x="74" y="54" width="52" height="6" rx="3" fill={palette.accent} fill-opacity="0.65" />
-        <rect x="74" y="65" width="38" height="6" rx="3" fill={palette.stroke} fill-opacity="0.55" />
+        <rect x="24" y="24" width="112" height="56" rx="6" stroke={palette.stroke} stroke-width="1.8" />
+        <line x1="24" y1="41" x2="136" y2="41" stroke={palette.stroke} stroke-width="1.4" stroke-opacity="0.35" />
+        <rect x="36" y="52" width="28" height="16" rx="2" fill={palette.accent} fill-opacity="0.16" />
+        <rect x="74" y="53" width="50" height="5" rx="2.5" fill={palette.stroke} fill-opacity="0.72" />
+        <rect x="74" y="63" width="34" height="5" rx="2.5" fill={palette.accent} fill-opacity="0.7" />
       </>
     )}
     {theme === 'blueprint' && (
       <>
-        <rect x="28" y="22" width="104" height="62" stroke={palette.stroke} stroke-width="2.2" />
-        <line x1="80" y1="22" x2="80" y2="84" stroke={palette.stroke} stroke-width="1.8" stroke-dasharray="5 4" />
-        <line x1="28" y1="53" x2="132" y2="53" stroke={palette.stroke} stroke-width="1.8" stroke-dasharray="5 4" />
-        <circle cx="54" cy="38" r="7" fill={palette.accent} fill-opacity="0.85" />
-        <path d="M51 38l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="28" y="22" width="104" height="60" stroke={palette.stroke} stroke-width="1.6" />
+        <line x1="80" y1="22" x2="80" y2="82" stroke={palette.stroke} stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.5" />
+        <line x1="28" y1="52" x2="132" y2="52" stroke={palette.stroke} stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.5" />
+        <circle cx="54" cy="37" r="7" fill={palette.accent} />
+        <path d="M51 37l2 2 4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
       </>
     )}
     {theme === 'sage' && (
       <>
-        <path d="M34 74V46L80 20L126 46V74H34Z" stroke={palette.stroke} stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M80 42C80 42 66 56 66 64C66 71.7 72.3 78 80 78C87.7 78 94 71.7 94 64C94 56 80 42 80 42Z" fill={palette.stroke} fill-opacity="0.22" stroke={palette.stroke} stroke-width="2" />
+        <path d="M36 74V46L80 20L124 46V74H36Z" stroke={palette.stroke} stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M80 42C80 42 66 56 66 64C66 71.7 72.3 78 80 78C87.7 78 94 71.7 94 64C94 56 80 42 80 42Z" fill={palette.accent} fill-opacity="0.16" stroke={palette.accent} stroke-width="1.6" />
       </>
     )}
     {theme === 'amber' && (
       <>
-        <rect x="26" y="22" width="46" height="58" rx="4" stroke={palette.stroke} stroke-width="2.2" />
-        <rect x="88" y="22" width="46" height="58" rx="4" stroke={palette.accent} stroke-width="2.2" />
-        <line x1="36" y1="38" x2="62" y2="38" stroke={palette.stroke} stroke-width="2.5" stroke-linecap="round" />
-        <line x1="36" y1="50" x2="58" y2="50" stroke={palette.stroke} stroke-width="2" stroke-linecap="round" />
-        <line x1="98" y1="38" x2="124" y2="38" stroke={palette.accent} stroke-width="2.5" stroke-linecap="round" />
-        <line x1="98" y1="50" x2="120" y2="50" stroke={palette.accent} stroke-width="2" stroke-linecap="round" />
+        <rect x="26" y="22" width="46" height="58" rx="4" stroke={palette.stroke} stroke-width="1.6" />
+        <rect x="88" y="22" width="46" height="58" rx="4" stroke={palette.accent} stroke-width="1.6" />
+        <line x1="36" y1="38" x2="62" y2="38" stroke={palette.stroke} stroke-width="1.8" stroke-linecap="round" />
+        <line x1="36" y1="49" x2="56" y2="49" stroke={palette.stroke} stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.5" />
+        <line x1="98" y1="38" x2="124" y2="38" stroke={palette.accent} stroke-width="1.8" stroke-linecap="round" />
+        <line x1="98" y1="49" x2="118" y2="49" stroke={palette.accent} stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.5" />
       </>
     )}
   </svg>
   <span
     class="badge"
-    style={`position:absolute;top:12px;left:12px;background:#fff;color:${palette.stroke};border:1px solid ${palette.stroke}33;`}
+    style="position:absolute;top:12px;left:12px;background:#ffffff;color:var(--ink);border:1px solid var(--border);"
   >
     {category}
   </span>

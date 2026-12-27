@@ -15,19 +15,18 @@ const t = getTranslations(locale);
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
-          <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#204659"></rect>
-            <path d="M14 48V28L32 14L50 28V48H14Z" stroke="#F8F6F1" stroke-width="3.5" stroke-linejoin="round"></path>
-            <path d="M14 38H50" stroke="#E07351" stroke-width="3.5"></path>
-            <path d="M26 48V38H38V48" stroke="#F8F6F1" stroke-width="3.5" stroke-linejoin="round"></path>
+        <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.85rem;">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0B0F14"></rect>
+            <path d="M16 47V29L32 16L48 29V47H16Z" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path>
+            <path d="M16 38H48" stroke="#60A5FA" stroke-width="3.5"></path>
           </svg>
-          <strong style="color:#fff;font-size:1.15rem;">{t.brand.name}</strong>
+          <strong style="color:var(--ink);font-size:1.05rem;letter-spacing:-0.02em;">{t.brand.name}</strong>
         </div>
-        <p style="color:rgba(248,246,241,0.75);font-size:0.9rem;max-width:34ch;">
+        <p style="font-size:0.9rem;max-width:34ch;margin-bottom:0.65rem;">
           {t.brand.shortDesc}
         </p>
-        <p style="color:rgba(248,246,241,0.58);font-size:0.8rem;max-width:42ch;margin-bottom:0;">
+        <p class="muted" style="font-size:0.8rem;max-width:42ch;margin-bottom:0;">
           {t.brand.demoNotice}
         </p>
       </div>

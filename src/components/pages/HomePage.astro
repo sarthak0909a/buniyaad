@@ -1,10 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import BlueprintVisual from '@/components/BlueprintVisual.astro';
 import PostIllustration from '@/components/PostIllustration.astro';
 import { getTranslations } from '@/i18n';
 import { getAllPosts, formatPostDate } from '@/lib/sanity';
-import { localizePath, type Locale } from '@/lib/url';
+import { localizePath, withBase, type Locale } from '@/lib/url';
 
 interface Props {
   locale: Locale;
@@ -27,6 +26,11 @@ const homeSchema = {
   },
   inLanguage: locale === 'hi' ? 'hi-IN' : 'en-IN',
 };
+
+const heroImg = withBase('/images/hero.jpg');
+const materialsImg = withBase('/images/materials.jpg');
+const courtyardImg = withBase('/images/courtyard.jpg');
+const interiorImg = withBase('/images/interior.jpg');
 ---
 
 <Layout
@@ -36,113 +40,195 @@ const homeSchema = {
   route="/"
   jsonLd={homeSchema}
 >
-  <!-- Hero -->
-  <section class="hero blueprint-surface">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">{t.hero.eyebrow}</span>
-        <h1 style="margin-top:1rem;">{t.hero.title}</h1>
-        <p class="lead">{t.hero.subtitle}</p>
-        <div class="hero-actions">
-          <a href={localizePath('/estimate', locale)} class="btn btn-primary">
-            {t.hero.ctaPrimary} →
-          </a>
-          <a href={localizePath('/contact', locale)} class="btn btn-secondary">
-            {t.hero.ctaSecondary}
-          </a>
+  <!-- 1. Full-bleed Architectural Hero (FERRO / AERVA inspired) -->
+  <section class="editorial-hero-wrap" aria-label={t.hero.title}>
+    <div class="editorial-hero">
+      <img
+        src={heroImg}
+        alt={t.hero.blueprintTitle}
+        class="editorial-hero-img"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+
+      <div class="editorial-hero-top">
+        <h1 class="editorial-hero-title">{t.hero.title}</h1>
+
+        <div class="editorial-hero-side">
+          <p class="editorial-hero-sub">{t.hero.subtitle}</p>
+          <div class="hero-actions">
+            <a href={localizePath('/estimate', locale)} class="btn btn-light">
+              {t.hero.ctaPrimary} →
+            </a>
+            <a href={localizePath('/contact', locale)} class="btn btn-glass">
+              {t.hero.ctaSecondary}
+            </a>
+          </div>
         </div>
-        <div class="hero-stats">
+      </div>
+
+      <div class="editorial-hero-bottom">
+        <div class="hero-glass-stats">
           {t.hero.stats.map((stat) => (
-            <div>
-              <span class="stat-value">{stat.value}</span>
-              <span class="stat-label">{stat.label}</span>
+            <div class="hero-glass-chip">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="hero-glass-chip">
+          <span class="hero-status-dot" aria-hidden="true"></span>
+          <span>{t.hero.blueprintStatus}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Editorial Manifesto Split Row -->
+  <section class="section">
+    <div class="container">
+      <div class="manifesto-grid">
+        <div>
+          <span class="eyebrow" style="margin-bottom:1.25rem;">{t.hero.eyebrow}</span>
+          <p class="manifesto-text">
+            {t.manifesto.lead}{' '}
+            <span class="muted-span">{t.manifesto.rest}</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="media-frame media-4-3">
+            <img
+              src={materialsImg}
+              alt={t.manifesto.caption}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <p class="muted" style="margin:0.75rem 0 0;font-size:0.84rem;">
+            {t.manifesto.caption}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Courtyard Showcase + Hairline Service Specs (AERVA / FERRO style) -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-head-row">
+        <div style="max-width:600px;">
+          <span class="eyebrow eyebrow-blue">{t.services.eyebrow}</span>
+          <h2 style="margin-top:0.85rem;margin-bottom:0.5rem;">{t.services.title}</h2>
+          <p class="lead" style="margin-bottom:0;">{t.services.subtitle}</p>
+        </div>
+        <a href={localizePath('/projects', locale)} class="btn btn-secondary btn-sm">
+          {t.nav.projects} ↗
+        </a>
+      </div>
+
+      <div class="showcase-split">
+        <div class="media-frame media-4-3" style="height:100%;">
+          <img
+            src={courtyardImg}
+            alt={t.services.title}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="spec-list">
+          {t.services.items.map((item, idx) => (
+            <a href={localizePath('/estimate', locale)} class="spec-row">
+              <span class="spec-index">0{idx + 1}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Dark Obsidian Precision Band (Tourline / Avenza inspired) -->
+  <section class="section section-white" style="padding-bottom:3rem;">
+    <div class="dark-band-wrap">
+      <div class="dark-band">
+        <span class="eyebrow eyebrow-dark">{t.process.eyebrow}</span>
+        <h2 style="margin-top:1rem;max-width:700px;">{t.process.title}</h2>
+
+        <div class="dark-metrics-grid">
+          <div>
+            <span class="dark-metric-val">420+</span>
+            <span class="dark-metric-label">{t.hero.stats[0].label}</span>
+          </div>
+          <div>
+            <span class="dark-metric-val">₹1,650</span>
+            <span class="dark-metric-label">{t.hero.stats[1].label}</span>
+          </div>
+          <div>
+            <span class="dark-metric-val">100%</span>
+            <span class="dark-metric-label">BOQ & GST clarity</span>
+          </div>
+          <div>
+            <span class="dark-metric-val">EN / हिं</span>
+            <span class="dark-metric-label">{t.hero.stats[2].label}</span>
+          </div>
+        </div>
+
+        <div class="dark-steps-grid">
+          {t.process.steps.map((step) => (
+            <div class="dark-step-card">
+              <span class="dark-step-num">STEP {step.num}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
             </div>
           ))}
         </div>
       </div>
-
-      <BlueprintVisual caption={t.hero.blueprintTitle} status={t.hero.blueprintStatus} />
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="section">
+  <!-- 5. Full-width Interior Banner + Cost Estimator Callout -->
+  <section class="section-tight">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow eyebrow-blue">{t.services.eyebrow}</span>
-        <h2 style="margin-top:0.75rem;">{t.services.title}</h2>
-        <p class="lead">{t.services.subtitle}</p>
-      </div>
-
-      <div class="grid grid-2 grid-4">
-        {t.services.items.map((item, idx) => (
-          <article class="card card-interactive">
-            <div class={`icon-box ${idx === 1 ? 'icon-box-blue' : idx === 2 ? 'icon-box-green' : ''}`} aria-hidden="true">
-              {idx === 0 && (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 3l9 7v11a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
-              )}
-              {idx === 1 && (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              )}
-              {idx === 2 && (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              )}
-              {idx === 3 && (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              )}
-            </div>
-            <h3>{item.title}</h3>
-            <p style="margin-bottom:0;font-size:0.93rem;">{item.desc}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="section section-subtle">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">{t.process.eyebrow}</span>
-        <h2 style="margin-top:0.75rem;">{t.process.title}</h2>
-      </div>
-      <div class="grid grid-2 grid-4">
-        {t.process.steps.map((step) => (
-          <div class="card">
-            <span class="step-num">STEP {step.num}</span>
-            <h3>{step.title}</h3>
-            <p style="margin-bottom:0;font-size:0.93rem;">{step.desc}</p>
+      <div class="feature-banner">
+        <img
+          src={interiorImg}
+          alt={t.homeEstimatorBanner.title}
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="feature-banner-scrim" aria-hidden="true"></div>
+        <div class="feature-banner-content">
+          <div>
+            <span class="eyebrow eyebrow-dark" style="margin-bottom:0.85rem;">
+              {t.homeEstimatorBanner.eyebrow}
+            </span>
+            <h2>{t.homeEstimatorBanner.title}</h2>
+            <p>{t.homeEstimatorBanner.desc}</p>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Estimator Promo -->
-  <section class="section section-white">
-    <div class="container">
-      <div class="cta-band" style="background:var(--blueprint);">
-        <div style="max-width:580px;">
-          <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;margin-bottom:0.75rem;">
-            {t.homeEstimatorBanner.eyebrow}
-          </span>
-          <h2 style="margin-top:0.25rem;">{t.homeEstimatorBanner.title}</h2>
-          <p>{t.homeEstimatorBanner.desc}</p>
+          <a href={localizePath('/estimate', locale)} class="btn btn-light" style="flex-shrink:0;">
+            {t.homeEstimatorBanner.cta} →
+          </a>
         </div>
-        <a href={localizePath('/estimate', locale)} class="btn btn-primary" style="flex-shrink:0;">
-          {t.homeEstimatorBanner.cta} →
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Latest Guides (Sanity-ready static HTML) -->
+  <!-- 6. Editorial Guides Grid (Sanity-ready static HTML) -->
   <section class="section">
     <div class="container">
       <div class="section-head-row">
         <div>
-          <span class="eyebrow eyebrow-blue">{t.homeBlog.eyebrow}</span>
-          <h2 style="margin-top:0.75rem;margin-bottom:0;">{t.homeBlog.title}</h2>
+          <span class="eyebrow">{t.homeBlog.eyebrow}</span>
+          <h2 style="margin-top:0.85rem;margin-bottom:0;">{t.homeBlog.title}</h2>
         </div>
         <a href={localizePath('/blog', locale)} class="btn btn-secondary btn-sm">
           {t.homeBlog.viewAll} →
@@ -159,12 +245,12 @@ const homeSchema = {
                 <span>•</span>
                 <span>{post.readTimeMinutes} {t.blog.readTimeSuffix}</span>
               </div>
-              <h3 style="font-size:1.1rem;">
+              <h3 style="font-size:1.08rem;">
                 <a href={localizePath(`/blog/${post.slug}`, locale)} class="post-title-link">
                   {post.title[locale]}
                 </a>
               </h3>
-              <p style="font-size:0.92rem;margin-bottom:0.5rem;">{post.excerpt[locale]}</p>
+              <p style="font-size:0.9rem;margin-bottom:0.5rem;">{post.excerpt[locale]}</p>
               <a href={localizePath(`/blog/${post.slug}`, locale)} class="post-footer">
                 {t.homeBlog.readMore} →
               </a>
@@ -175,17 +261,21 @@ const homeSchema = {
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <section class="section" style="padding-top:1rem;">
+  <!-- 7. Final Centered Dark CTA (Tourline inspired) -->
+  <section class="section-tight">
     <div class="container">
       <div class="cta-band">
-        <div style="max-width:560px;">
-          <h2>{t.ctaBand.title}</h2>
-          <p>{t.ctaBand.desc}</p>
+        <span class="eyebrow eyebrow-dark">{t.brand.tagline}</span>
+        <h2>{t.ctaBand.title}</h2>
+        <p>{t.ctaBand.desc}</p>
+        <div class="cta-band-row">
+          <a href={localizePath('/contact', locale)} class="btn btn-light">
+            {t.ctaBand.cta} →
+          </a>
+          <a href={localizePath('/estimate', locale)} class="btn btn-glass">
+            {t.hero.ctaPrimary}
+          </a>
         </div>
-        <a href={localizePath('/contact', locale)} class="btn btn-primary" style="flex-shrink:0;">
-          {t.ctaBand.cta} →
-        </a>
       </div>
     </div>
   </section>
