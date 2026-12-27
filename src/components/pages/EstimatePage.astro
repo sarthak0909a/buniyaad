@@ -1,0 +1,58 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import CostEstimator from '@/components/CostEstimator';
+import { getTranslations } from '@/i18n';
+import type { Locale } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.estimator.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={t.seo.estimateTitle}
+  description={t.seo.estimateDesc}
+  locale={locale}
+  route="/estimate"
+  jsonLd={faqSchema}
+>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{t.estimator.eyebrow}</span>
+        <h1 style="margin-top:0.75rem;">{t.estimator.title}</h1>
+        <p class="lead">{t.estimator.subtitle}</p>
+      </div>
+
+      <CostEstimator client:load locale={locale} />
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container" style="max-width:820px;">
+      <h2 style="margin-bottom:1.25rem;">{t.estimator.faqTitle}</h2>
+      {t.estimator.faqs.map((faq, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{faq.q}</summary>
+          <div class="faq-answer">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>

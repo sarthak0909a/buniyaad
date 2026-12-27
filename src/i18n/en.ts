@@ -1,0 +1,318 @@
+export const en = {
+  brand: {
+    name: 'Buniyaad',
+    tagline: 'Homes built on clarity',
+    shortDesc:
+      'Transparent home construction, renovation, and contractor coordination for homeowners and project teams across Delhi NCR.',
+    demoNotice:
+      'Portfolio showcase project — built to demonstrate bilingual web architecture, SEO, Sanity-ready blogs, lead forms, and tested TypeScript UI.',
+  },
+  nav: {
+    home: 'Home',
+    estimate: 'Cost Estimate',
+    blog: 'Guides',
+    projects: 'Project App',
+    contact: 'Contact',
+    skipToContent: 'Skip to main content',
+    menuToggle: 'Toggle navigation menu',
+  },
+  seo: {
+    homeTitle: 'Buniyaad — Transparent Home Construction & Cost Estimates',
+    homeDesc:
+      'Plan your home construction or renovation with fixed-price milestones, verified contractors, live progress tracking, and an instant INR cost estimator.',
+    estimateTitle: 'Home Construction Cost Estimator (2026) | Buniyaad',
+    estimateDesc:
+      'Calculate estimated construction cost in INR by city tier, plot size, floors, finish package, and add-ons — with a milestone payment schedule.',
+    blogTitle: 'Home Building & Renovation Guides | Buniyaad',
+    blogDesc:
+      'Practical guides on budgeting, contractor agreements, waterproofing, material quality checks, and timeline planning for Indian homeowners.',
+    contactTitle: 'Request a Callback, Contact Us or Careers | Buniyaad',
+    contactDesc:
+      'Book a free site consultation callback, send a project inquiry, or apply to join our engineering and project delivery team.',
+    projectsTitle: 'Client & Contractor Project App Preview | Buniyaad',
+    projectsDesc:
+      'Preview the milestone tracker and team lead inbox designed for homeowners, site engineers, and contractors.',
+  },
+  hero: {
+    eyebrow: 'Delhi NCR · Fixed Milestones · Zero Guesswork',
+    title: 'Build your home without surprise costs or chasing contractors.',
+    subtitle:
+      'From architectural drawings and BOQ pricing to stage-wise site checks and handover — homeowners, contractors, and engineers stay aligned on one clear timeline.',
+    ctaPrimary: 'Estimate my build cost',
+    ctaSecondary: 'Request a callback',
+    stats: [
+      { value: '420+', label: 'Checks per handover' },
+      { value: '₹1,650+', label: 'Starting per sq. ft.' },
+      { value: 'EN / हिं', label: 'Bilingual site updates' },
+    ],
+    blueprintTitle: 'Sample Site Elevation — 1,200 sq. ft. G+1',
+    blueprintStatus: 'On Schedule · Stage 3/5',
+  },
+  services: {
+    eyebrow: 'What we build',
+    title: 'One accountable team from plot to keys',
+    subtitle: 'Clear scope, written specs, and milestone-based payments designed for real Indian homes.',
+    items: [
+      {
+        title: 'New Home Construction',
+        desc: 'End-to-end structural, civil, electrical, plumbing, and finishing execution with engineer sign-offs at every slab.',
+      },
+      {
+        title: 'Full Home Renovation',
+        desc: 'Kitchens, bathrooms, flooring, false ceilings, and rewiring with minimal disruption and locked delivery dates.',
+      },
+      {
+        title: 'Interior & Modular Works',
+        desc: 'Factory-finished wardrobes, modular kitchens, lighting plans, and paint systems matched to your budget.',
+      },
+      {
+        title: 'BOQ & Material Audits',
+        desc: 'Line-by-line quantity verification, brand specs, GST clarity, and wastage tracking before you place an order.',
+      },
+    ],
+  },
+  process: {
+    eyebrow: 'How it works',
+    title: 'Four calm steps before your first brick is laid',
+    steps: [
+      {
+        num: '01',
+        title: 'Instant Cost Band',
+        desc: 'Use the online estimator to compare Standard, Premium, and Luxury finish packages in rupees.',
+      },
+      {
+        num: '02',
+        title: 'Site Visit & Brief',
+        desc: 'An architect reviews your plot dimensions, soil/drainage conditions, bylaws, and family requirements.',
+      },
+      {
+        num: '03',
+        title: 'Locked BOQ & Schedule',
+        desc: 'Approve a detailed Bill of Quantities with named brands, stage percentages, and realistic handover dates.',
+      },
+      {
+        num: '04',
+        title: 'Tracked Execution',
+        desc: 'Follow weekly photos, material receipts, snag lists, and approvals right from your phone in English or Hindi.',
+      },
+    ],
+  },
+  homeEstimatorBanner: {
+    eyebrow: 'Instant Planning Tool',
+    title: 'Know your realistic budget in under 60 seconds',
+    desc: 'Adjust plot area, floors, city tier, and add-ons to see stage-wise INR milestones before speaking to a single contractor.',
+    cta: 'Open Cost Estimator',
+  },
+  homeBlog: {
+    eyebrow: 'From the Guidebook',
+    title: 'Clear answers before you sign a contract',
+    viewAll: 'View all guides',
+    readMore: 'Read guide',
+  },
+  ctaBand: {
+    title: 'Planning a build or renovation in 2026?',
+    desc: 'Get a no-obligation callback from a project engineer — in English or Hindi.',
+    cta: 'Book free callback',
+  },
+  estimator: {
+    eyebrow: 'Interactive INR Calculator',
+    title: 'Home Construction Cost Estimator',
+    subtitle:
+      'Built for fast planning on mobile and desktop. Estimates include structure, civil, MEP, and finishing — excluding land and statutory approvals.',
+    cityLabel: 'City tier',
+    cityOptions: {
+      delhi_ncr: { label: 'Delhi NCR', sub: 'Base 1.08×' },
+      metro: { label: 'Other Metro', sub: 'Base 1.00×' },
+      tier2: { label: 'Tier-2 City', sub: 'Base 0.90×' },
+    },
+    areaLabel: 'Built-up area per floor (sq. ft.)',
+    areaHelp: 'Range: 400 to 5,000 sq. ft. per floor',
+    floorsLabel: 'Number of floors',
+    floorOptions: {
+      '1': 'Ground only (G)',
+      '2': 'G + 1 (2 floors)',
+      '3': 'G + 2 (3 floors)',
+      '4': 'G + 3 (4 floors)',
+    },
+    packageLabel: 'Finish package',
+    packages: {
+      standard: {
+        label: 'Standard',
+        rate: '₹1,650 / sq. ft.',
+        desc: 'ISI steel & cement, vitrified tiles, UPVC windows, branded sanitaryware.',
+      },
+      premium: {
+        label: 'Premium',
+        rate: '₹2,150 / sq. ft.',
+        desc: 'Teak main door, granite/quartz counters, concealed copper wiring, Jaguar/Kohler.',
+      },
+      luxury: {
+        label: 'Luxury',
+        rate: '₹2,850 / sq. ft.',
+        desc: 'Italian marble accents, acoustic glazing, automation-ready lighting & VRV prep.',
+      },
+    },
+    addonsLabel: 'Optional add-ons',
+    addons: {
+      modularKitchen: { label: 'Modular Kitchen', sub: 'Acrylic/PU finish & hardware' },
+      solar: { label: 'Rooftop Solar (5 kW)', sub: 'On-grid net-metering ready' },
+      rainwater: { label: 'Rainwater Harvesting', sub: 'Recharge pit & filter' },
+      interiorDesign: { label: '3D Interior Design', sub: 'Drawings & lighting layout' },
+    },
+    summaryTotal: 'Estimated total project cost',
+    summaryPerSqFt: 'Effective rate per sq. ft.',
+    summaryBuiltUp: 'Total built-up area',
+    breakdownTitle: 'Cost breakdown',
+    breakdownStructure: 'Structure & core civil',
+    breakdownFinishing: 'Finishing, flooring & paint',
+    breakdownMep: 'Electrical, plumbing & waterproofing',
+    breakdownAddons: 'Selected add-ons',
+    breakdownContingency: 'Recommended contingency (5%)',
+    milestonesTitle: 'Stage-wise payment schedule',
+    leadTitle: 'Save & receive this estimate',
+    leadDesc: 'Share your phone or email and we will send a detailed BOQ sheet based on these exact selections.',
+    leadCta: 'Send my detailed BOQ',
+    faqTitle: 'Frequently asked questions',
+    faqs: [
+      {
+        q: 'Does this estimate include plot cost and MCD/authority approvals?',
+        a: 'No. The estimate covers construction, finishing, and selected add-ons. Stamp duty, plot purchase, architectural fee above standard plans, and municipal permit fees are calculated separately.',
+      },
+      {
+        q: 'Why keep a 5% contingency reserve?',
+        a: 'Steel, cement, and tile preferences often evolve during execution. Keeping a 5% buffer protects your handover timeline from small mid-project upgrades.',
+      },
+      {
+        q: 'Can I switch packages between floors?',
+        a: 'Yes. Many homeowners build rental floors on Standard and their own living floor on Premium to optimize total spend.',
+      },
+    ],
+  },
+  blog: {
+    eyebrow: 'Knowledge Hub · Sanity CMS Ready',
+    title: 'Home Building Guides',
+    subtitle:
+      'Editorial content wired through a typed GROQ/Sanity data layer with instant local fallback so every guide renders as fast static HTML.',
+    allCategories: 'All',
+    readTimeSuffix: 'min read',
+    backToBlog: '← Back to all guides',
+    publishedOn: 'Published',
+    byAuthor: 'By',
+    cmsNotice: 'Connected to typed Sanity schema (local seed active). Set PUBLIC_SANITY_PROJECT_ID to pull live GROQ posts.',
+  },
+  contact: {
+    eyebrow: 'Lead & Hiring Hub',
+    title: 'Talk to our project team',
+    subtitle: 'Pick a tab below to book a quick callback, submit a full project inquiry, or apply for an open role.',
+    tabs: {
+      callback: 'Callback',
+      contact: 'Contact',
+      careers: 'Careers',
+    },
+    callbackHeading: 'Book a 10-minute callback',
+    callbackDesc: 'Leave your number and preferred window — no pushy sales calls.',
+    contactHeading: 'Send a project inquiry',
+    contactDesc: 'Tell us about your plot, renovation scope, or contractor partnership.',
+    careersHeading: 'Join our team',
+    careersDesc: 'We value clarity, ownership, and clean craft over buzzwords.',
+    fields: {
+      name: 'Full name',
+      namePh: 'e.g. Aarav Sharma',
+      phone: 'Indian mobile number',
+      phonePh: '9876543210',
+      email: 'Email address',
+      emailPh: 'you@example.com',
+      timeSlot: 'Preferred callback slot',
+      city: 'City / Locality',
+      cityPh: 'e.g. South Delhi, Saket',
+      projectType: 'Project type',
+      budget: 'Estimated budget',
+      message: 'Project details or message',
+      messagePh: 'Share plot size, floors, timeline, or questions...',
+      role: 'Role applying for',
+      experience: 'Experience level',
+      portfolio: 'Portfolio or GitHub URL',
+      portfolioPh: 'https://github.com/your-username',
+      note: 'Short note: one thing you built & why',
+      notePh: 'Link to a live project and what you owned...',
+    },
+    timeSlots: [
+      'Morning (10 AM – 1 PM)',
+      'Afternoon (2 PM – 5 PM)',
+      'Evening (5 PM – 8 PM)',
+    ],
+    projectTypes: [
+      'New Home Construction',
+      'Full Home Renovation',
+      'Modular Kitchen / Interiors',
+      'Contractor Partnership',
+    ],
+    budgetRanges: [
+      'Under ₹10 Lakh',
+      '₹10 Lakh – ₹30 Lakh',
+      '₹30 Lakh – ₹75 Lakh',
+      '₹75 Lakh+',
+    ],
+    roles: [
+      'Web Developer Intern',
+      'Site Civil Engineer',
+      'Architect / Interior Designer',
+      'Project Coordinator',
+    ],
+    experiences: [
+      'Student / Fresher (0–1 yr)',
+      'Early Career (1–3 yrs)',
+      'Experienced (3+ yrs)',
+    ],
+    submitCallback: 'Request Callback',
+    submitContact: 'Submit Inquiry',
+    submitCareers: 'Send Application',
+    successTitle: 'Saved successfully!',
+    successWebhook: 'Your submission was sent to the configured lead endpoint.',
+    successLocal:
+      'Demo mode: validated and saved locally in your browser. View it in the Project App → Lead Inbox.',
+    viewInbox: 'Open Lead Inbox →',
+    errors: {
+      nameRequired: 'Please enter your full name (at least 2 characters).',
+      phoneInvalid: 'Enter a valid 10-digit Indian mobile number starting with 6–9.',
+      emailInvalid: 'Please enter a valid email address.',
+      cityRequired: 'Please enter your city or locality.',
+      messageRequired: 'Please add a short message (at least 10 characters).',
+      urlInvalid: 'Enter a valid URL starting with http:// or https://.',
+      noteRequired: 'Please write a brief note (at least 10 characters).',
+      generic: 'Something went wrong while submitting. Please try again.',
+    },
+  },
+  projects: {
+    eyebrow: 'Web App Preview · Angular-Ready Contracts',
+    title: 'Client, Contractor & Team Portal',
+    subtitle:
+      'A lightweight interactive preview of how homeowners track build stages and how the internal team reviews incoming leads from the website.',
+    tabs: {
+      tracker: 'Milestone Tracker',
+      leads: 'Lead Inbox',
+    },
+    trackerNote: 'Select a milestone to inspect site checklist status and update demo sign-off.',
+    statusDone: 'Approved',
+    statusActive: 'In Progress',
+    statusPending: 'Upcoming',
+    progressLabel: 'Overall Completion',
+    toggleApprove: 'Toggle homeowner sign-off',
+    leadsTitle: 'Captured Website Leads',
+    leadsDesc: 'Every submission from the Cost Estimator, Callback, Contact, or Careers form lands here in demo mode.',
+    leadsEmpty: 'No leads submitted yet. Try submitting the Cost Estimator or Contact form to see it appear here instantly.',
+    clearLeads: 'Clear demo leads',
+    architectureTitle: 'Architecture Note',
+    architectureDesc:
+      'All domain models (Milestone, LeadPayload, BlogPost) live in strict TypeScript modules under src/lib/ so the exact same API contracts can power an Angular web app or backend service.',
+  },
+  footer: {
+    company: 'Company',
+    resources: 'Resources',
+    languages: 'Language',
+    copyright: '© 2026 Buniyaad (Portfolio Showcase). All figures are illustrative demo estimates.',
+    builtWith: 'Built with Astro, React, TypeScript & Vitest.',
+  },
+} as const;
+
+export type TranslationDict = typeof en;

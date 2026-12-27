@@ -1,0 +1,20 @@
+---
+import BlogPostPage from '@/components/pages/BlogPostPage.astro';
+import { getAllPosts } from '@/lib/sanity';
+import type { BlogPost } from '@/data/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+<BlogPostPage locale="en" post={post} />

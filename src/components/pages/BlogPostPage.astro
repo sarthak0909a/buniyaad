@@ -1,0 +1,131 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getTranslations } from '@/i18n';
+import { formatPostDate } from '@/lib/sanity';
+import type { BlogPost } from '@/data/posts';
+import { localizePath, type Locale } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+  post: BlogPost;
+}
+
+const { locale, post } = Astro.props;
+const t = getTranslations(locale);
+const route = `/blog/${post.slug}`;
+const site = Astro.site ?? new URL('https://sarthak0909a.github.io');
+const canonicalUrl = new URL(localizePath(route, locale), site).toString();
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title[locale],
+    description: post.excerpt[locale],
+    datePublished: post.publishedAt,
+    inLanguage: locale === 'hi' ? 'hi-IN' : 'en-IN',
+    author: {
+      '@type': 'Person',
+      name: post.author,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: t.brand.name,
+    },
+    mainEntityOfPage: canonicalUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: t.nav.home,
+        item: new URL(localizePath('/', locale), site).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: t.nav.blog,
+        item: new URL(localizePath('/blog', locale), site).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title[locale],
+        item: canonicalUrl,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`${post.title[locale]} | ${t.brand.name}`}
+  description={post.excerpt[locale]}
+  locale={locale}
+  route={route}
+  type="article"
+  publishedTime={post.publishedAt}
+  jsonLd={schemas}
+>
+  <article class="section" style="padding-top:2.5rem;">
+    <div class="container article-shell">
+      <a href={localizePath('/blog', locale)} style="display:inline-block;margin-bottom:1.25rem;font-weight:700;color:var(--accent);text-decoration:none;">
+        {t.blog.backToBlog}
+      </a>
+
+      <div class="post-meta" style="margin-bottom:0.75rem;">
+        <span class="badge badge-accent">{post.categoryLabel[locale]}</span>
+        <span>{t.blog.publishedOn} {formatPostDate(post.publishedAt, locale)}</span>
+        <span>•</span>
+        <span>{post.readTimeMinutes} {t.blog.readTimeSuffix}</span>
+      </div>
+
+      <h1 style="font-size:clamp(1.75rem,4vw,2.6rem);">{post.title[locale]}</h1>
+      <p class="lead">{post.excerpt[locale]}</p>
+
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:1.5rem 0 2rem;">
+        <div style="width:42px;height:42px;border-radius:999px;background:var(--blueprint);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">
+          {post.author.slice(0, 1)}
+        </div>
+        <div>
+          <strong style="display:block;font-size:0.95rem;">{t.blog.byAuthor} {post.author}</strong>
+          <span class="muted" style="font-size:0.84rem;">{post.authorRole[locale]}</span>
+        </div>
+      </div>
+
+      <div class="article-content">
+        {post.sections[locale].map((sec) => (
+          <section>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            {sec.bullets && (
+              <ul>
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+            {sec.callout && (
+              <div class="callout callout-accent">{sec.callout}</div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <div class="cta-band" style="margin-top:3rem;padding:1.75rem;">
+        <div>
+          <h3 style="color:#fff;font-size:1.3rem;margin-bottom:0.35rem;">{t.homeEstimatorBanner.title}</h3>
+          <p style="font-size:0.95rem;">{t.ctaBand.desc}</p>
+        </div>
+        <a href={localizePath('/estimate', locale)} class="btn btn-primary" style="flex-shrink:0;">
+          {t.homeEstimatorBanner.cta} →
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>

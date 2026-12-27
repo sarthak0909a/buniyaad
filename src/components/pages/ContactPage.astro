@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import LeadForms from '@/components/LeadForms';
+import { getTranslations } from '@/i18n';
+import type { Locale } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<Layout
+  title={t.seo.contactTitle}
+  description={t.seo.contactDesc}
+  locale={locale}
+  route="/contact"
+>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-head" style="margin:0 auto 2rem;text-align:center;">
+        <span class="eyebrow">{t.contact.eyebrow}</span>
+        <h1 style="margin-top:0.75rem;">{t.contact.title}</h1>
+        <p class="lead">{t.contact.subtitle}</p>
+      </div>
+
+      <LeadForms client:load locale={locale} />
+    </div>
+  </section>
+</Layout>

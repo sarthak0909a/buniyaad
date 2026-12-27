@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import ProjectPortal from '@/components/ProjectPortal';
+import { getTranslations } from '@/i18n';
+import type { Locale } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<Layout
+  title={t.seo.projectsTitle}
+  description={t.seo.projectsDesc}
+  locale={locale}
+  route="/projects"
+>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow-blue">{t.projects.eyebrow}</span>
+        <h1 style="margin-top:0.75rem;">{t.projects.title}</h1>
+        <p class="lead">{t.projects.subtitle}</p>
+      </div>
+
+      <ProjectPortal client:load locale={locale} />
+    </div>
+  </section>
+</Layout>

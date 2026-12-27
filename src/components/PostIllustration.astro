@@ -1,0 +1,60 @@
+---
+interface Props {
+  theme: 'blueprint' | 'terracotta' | 'sage' | 'amber';
+  category: string;
+}
+
+const { theme, category } = Astro.props;
+
+const palette = {
+  terracotta: { bg: '#FAEAE4', stroke: '#B84422', accent: '#172026' },
+  blueprint: { bg: '#E6EFF3', stroke: '#204659', accent: '#B84422' },
+  sage: { bg: '#E4F3ED', stroke: '#1B654C', accent: '#204659' },
+  amber: { bg: '#FCF1DF', stroke: '#92540C', accent: '#172026' },
+}[theme];
+---
+
+<div class="post-thumb" style={`background:${palette.bg};`}>
+  <svg width="160" height="100" viewBox="0 0 160 100" fill="none" aria-hidden="true">
+    {theme === 'terracotta' && (
+      <>
+        <rect x="22" y="24" width="116" height="58" rx="6" stroke={palette.stroke} stroke-width="2.5" />
+        <line x1="22" y1="42" x2="138" y2="42" stroke={palette.stroke} stroke-width="2" />
+        <rect x="34" y="54" width="30" height="16" rx="2" fill={palette.stroke} fill-opacity="0.2" />
+        <rect x="74" y="54" width="52" height="6" rx="3" fill={palette.accent} fill-opacity="0.65" />
+        <rect x="74" y="65" width="38" height="6" rx="3" fill={palette.stroke} fill-opacity="0.55" />
+      </>
+    )}
+    {theme === 'blueprint' && (
+      <>
+        <rect x="28" y="22" width="104" height="62" stroke={palette.stroke} stroke-width="2.2" />
+        <line x1="80" y1="22" x2="80" y2="84" stroke={palette.stroke} stroke-width="1.8" stroke-dasharray="5 4" />
+        <line x1="28" y1="53" x2="132" y2="53" stroke={palette.stroke} stroke-width="1.8" stroke-dasharray="5 4" />
+        <circle cx="54" cy="38" r="7" fill={palette.accent} fill-opacity="0.85" />
+        <path d="M51 38l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </>
+    )}
+    {theme === 'sage' && (
+      <>
+        <path d="M34 74V46L80 20L126 46V74H34Z" stroke={palette.stroke} stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M80 42C80 42 66 56 66 64C66 71.7 72.3 78 80 78C87.7 78 94 71.7 94 64C94 56 80 42 80 42Z" fill={palette.stroke} fill-opacity="0.22" stroke={palette.stroke} stroke-width="2" />
+      </>
+    )}
+    {theme === 'amber' && (
+      <>
+        <rect x="26" y="22" width="46" height="58" rx="4" stroke={palette.stroke} stroke-width="2.2" />
+        <rect x="88" y="22" width="46" height="58" rx="4" stroke={palette.accent} stroke-width="2.2" />
+        <line x1="36" y1="38" x2="62" y2="38" stroke={palette.stroke} stroke-width="2.5" stroke-linecap="round" />
+        <line x1="36" y1="50" x2="58" y2="50" stroke={palette.stroke} stroke-width="2" stroke-linecap="round" />
+        <line x1="98" y1="38" x2="124" y2="38" stroke={palette.accent} stroke-width="2.5" stroke-linecap="round" />
+        <line x1="98" y1="50" x2="120" y2="50" stroke={palette.accent} stroke-width="2" stroke-linecap="round" />
+      </>
+    )}
+  </svg>
+  <span
+    class="badge"
+    style={`position:absolute;top:12px;left:12px;background:#fff;color:${palette.stroke};border:1px solid ${palette.stroke}33;`}
+  >
+    {category}
+  </span>
+</div>

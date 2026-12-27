@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sarthak0909a.github.io/buniyaad/sitemap-index.xml

@@ -1,0 +1,66 @@
+---
+import { getTranslations } from '@/i18n';
+import { localizePath, type Locale } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#204659"></rect>
+            <path d="M14 48V28L32 14L50 28V48H14Z" stroke="#F8F6F1" stroke-width="3.5" stroke-linejoin="round"></path>
+            <path d="M14 38H50" stroke="#E07351" stroke-width="3.5"></path>
+            <path d="M26 48V38H38V48" stroke="#F8F6F1" stroke-width="3.5" stroke-linejoin="round"></path>
+          </svg>
+          <strong style="color:#fff;font-size:1.15rem;">{t.brand.name}</strong>
+        </div>
+        <p style="color:rgba(248,246,241,0.75);font-size:0.9rem;max-width:34ch;">
+          {t.brand.shortDesc}
+        </p>
+        <p style="color:rgba(248,246,241,0.58);font-size:0.8rem;max-width:42ch;margin-bottom:0;">
+          {t.brand.demoNotice}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">{t.footer.company}</h3>
+        <ul class="footer-list">
+          <li><a href={localizePath('/', locale)}>{t.nav.home}</a></li>
+          <li><a href={localizePath('/projects', locale)}>{t.nav.projects}</a></li>
+          <li><a href={localizePath('/contact', locale)}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">{t.footer.resources}</h3>
+        <ul class="footer-list">
+          <li><a href={localizePath('/estimate', locale)}>{t.nav.estimate}</a></li>
+          <li><a href={localizePath('/blog', locale)}>{t.nav.blog}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">{t.footer.languages}</h3>
+        <ul class="footer-list">
+          <li><a href={localizePath(route, 'en')} hreflang="en-IN" lang="en">English (EN)</a></li>
+          <li><a href={localizePath(route, 'hi')} hreflang="hi-IN" lang="hi">हिंदी (HI)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{t.footer.copyright}</span>
+      <span>{t.footer.builtWith}</span>
+    </div>
+  </div>
+</footer>

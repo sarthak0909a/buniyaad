@@ -1,0 +1,84 @@
+---
+interface Props {
+  caption: string;
+  status: string;
+}
+
+const { caption, status } = Astro.props;
+---
+
+<div class="hero-visual">
+  <svg viewBox="0 0 460 300" width="100%" height="auto" role="img" aria-label={caption}>
+    <!-- Subtle drafting background -->
+    <rect width="460" height="300" rx="10" fill="#F8F6F1" stroke="#DDD7CC" />
+    <g stroke="#204659" stroke-opacity="0.09" stroke-width="1">
+      <line x1="0" y1="60" x2="460" y2="60" />
+      <line x1="0" y1="120" x2="460" y2="120" />
+      <line x1="0" y1="180" x2="460" y2="180" />
+      <line x1="0" y1="240" x2="460" y2="240" />
+      <line x1="92" y1="0" x2="92" y2="300" />
+      <line x1="184" y1="0" x2="184" y2="300" />
+      <line x1="276" y1="0" x2="276" y2="300" />
+      <line x1="368" y1="0" x2="368" y2="300" />
+    </g>
+
+    <!-- Ground line -->
+    <line x1="36" y1="244" x2="424" y2="244" stroke="#172026" stroke-width="2.5" />
+    <line x1="36" y1="252" x2="424" y2="252" stroke="#C7BFB1" stroke-width="1" stroke-dasharray="6 5" />
+
+    <!-- Modern Indian G+1 elevation -->
+    <!-- Ground floor body -->
+    <rect x="86" y="156" width="288" height="88" fill="#FFFFFF" stroke="#172026" stroke-width="2" />
+    <!-- First floor body -->
+    <rect x="108" y="84" width="244" height="72" fill="#FCFBF8" stroke="#172026" stroke-width="2" />
+    <!-- Roof parapet & overhang -->
+    <rect x="92" y="72" width="276" height="12" fill="#204659" />
+    <rect x="74" y="150" width="312" height="10" fill="#B84422" />
+
+    <!-- Pergola accent -->
+    <rect x="276" y="54" width="76" height="18" fill="none" stroke="#B84422" stroke-width="2" />
+    <line x1="292" y1="54" x2="292" y2="72" stroke="#B84422" stroke-width="1.5" />
+    <line x1="312" y1="54" x2="312" y2="72" stroke="#B84422" stroke-width="1.5" />
+    <line x1="332" y1="54" x2="332" y2="72" stroke="#B84422" stroke-width="1.5" />
+
+    <!-- Balcony glazing -->
+    <rect x="124" y="100" width="110" height="50" fill="#E6EFF3" stroke="#204659" stroke-width="1.8" />
+    <line x1="160" y1="100" x2="160" y2="150" stroke="#204659" stroke-width="1.2" />
+    <line x1="196" y1="100" x2="196" y2="150" stroke="#204659" stroke-width="1.2" />
+    <rect x="256" y="104" width="74" height="32" fill="#E6EFF3" stroke="#204659" stroke-width="1.8" />
+
+    <!-- Ground floor main door & window -->
+    <rect x="122" y="182" width="46" height="62" fill="#B84422" fill-opacity="0.88" stroke="#172026" stroke-width="1.8" />
+    <circle cx="158" cy="215" r="2.8" fill="#F8F6F1" />
+    <rect x="192" y="180" width="76" height="38" fill="#E6EFF3" stroke="#204659" stroke-width="1.8" />
+    <line x1="230" y1="180" x2="230" y2="218" stroke="#204659" stroke-width="1.2" />
+
+    <!-- Parking bay -->
+    <rect x="288" y="176" width="70" height="68" fill="#EFEBE3" stroke="#172026" stroke-width="1.5" />
+    <line x1="288" y1="194" x2="358" y2="194" stroke="#C7BFB1" stroke-width="1" />
+    <line x1="288" y1="212" x2="358" y2="212" stroke="#C7BFB1" stroke-width="1" />
+    <line x1="288" y1="230" x2="358" y2="230" stroke="#C7BFB1" stroke-width="1" />
+
+    <!-- Dimension callouts -->
+    <g fill="#204659" font-family="system-ui, sans-serif" font-size="11" font-weight="700">
+      <line x1="86" y1="272" x2="374" y2="272" stroke="#204659" stroke-width="1.2" />
+      <line x1="86" y1="266" x2="86" y2="278" stroke="#204659" stroke-width="1.2" />
+      <line x1="374" y1="266" x2="374" y2="278" stroke="#204659" stroke-width="1.2" />
+      <text x="230" y="288" text-anchor="middle">30' – 0" FRONT ELEVATION</text>
+
+      <line x1="56" y1="84" x2="56" y2="244" stroke="#204659" stroke-width="1.2" />
+      <line x1="50" y1="84" x2="62" y2="84" stroke="#204659" stroke-width="1.2" />
+      <line x1="50" y1="244" x2="62" y2="244" stroke="#204659" stroke-width="1.2" />
+      <text x="44" y="166" text-anchor="middle" transform="rotate(-90 44 166)">21' – 6"</text>
+    </g>
+
+    <!-- Stamp badge -->
+    <rect x="28" y="22" width="118" height="24" rx="12" fill="#E4F3ED" stroke="#1B654C" stroke-width="1" />
+    <text x="87" y="38" text-anchor="middle" fill="#1B654C" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">BOQ VERIFIED</text>
+  </svg>
+
+  <div class="hero-visual-caption">
+    <span>{caption}</span>
+    <span class="hero-chip">● {status}</span>
+  </div>
+</div>
