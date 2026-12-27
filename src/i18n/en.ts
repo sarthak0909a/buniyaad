@@ -79,6 +79,8 @@ export const en = {
   process: {
     eyebrow: 'How it works',
     title: 'Four calm steps before your first brick is laid',
+    stepLabel: 'STEP',
+    fixedMetricLabel: 'BOQ & GST clarity',
     steps: [
       {
         num: '01',

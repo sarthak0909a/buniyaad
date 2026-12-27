@@ -81,6 +81,8 @@ export const hi: { [K in keyof TranslationDict]: unknown } = {
   process: {
     eyebrow: 'यह कैसे काम करता है',
     title: 'पहली ईंट रखने से पहले चार आसान चरण',
+    stepLabel: 'चरण',
+    fixedMetricLabel: 'BOQ और GST पारदर्शिता',
     steps: [
       {
         num: '01',

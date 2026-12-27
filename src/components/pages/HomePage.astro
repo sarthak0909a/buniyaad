@@ -174,7 +174,7 @@ const interiorImg = withBase('/images/interior.jpg');
           </div>
           <div>
             <span class="dark-metric-val">100%</span>
-            <span class="dark-metric-label">BOQ & GST clarity</span>
+            <span class="dark-metric-label">{t.process.fixedMetricLabel}</span>
           </div>
           <div>
             <span class="dark-metric-val">EN / हिं</span>
@@ -185,7 +185,7 @@ const interiorImg = withBase('/images/interior.jpg');
         <div class="dark-steps-grid">
           {t.process.steps.map((step) => (
             <div class="dark-step-card">
-              <span class="dark-step-num">STEP {step.num}</span>
+              <span class="dark-step-num">{t.process.stepLabel} {step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
             </div>
